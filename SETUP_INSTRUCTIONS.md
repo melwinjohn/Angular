@@ -71,14 +71,15 @@ spotifyClientId: 'YOUR_CLIENT_ID'
 
 ## 🔐 Enable Google OAuth (Optional)
 
-### Step 1: Get Google Credentials
+### Quick Steps (5 min)
 1. Go to: https://console.cloud.google.com
 2. Create project: "Music Tracker"
-3. Enable Google+ API
+3. Setup OAuth consent screen
 4. Create OAuth 2.0 Client ID
 5. Authorized redirect: `http://localhost:4200/callback/google`
+6. Copy Client ID & Client Secret
 
-### Step 2: Configure Backend
+### Configure Backend
 Edit: `backend/MusicTracker.Api/appsettings.json`
 ```json
 "Google": {
@@ -87,11 +88,13 @@ Edit: `backend/MusicTracker.Api/appsettings.json`
 }
 ```
 
-### Step 3: Configure Frontend
+### Configure Frontend
 Edit: `frontend/src/environments/environment.ts`
 ```typescript
 googleClientId: 'YOUR_GOOGLE_CLIENT_ID'
 ```
+
+**📖 Detailed guide**: See [GOOGLE_OAUTH_GUIDE.md](GOOGLE_OAUTH_GUIDE.md)
 
 ---
 
