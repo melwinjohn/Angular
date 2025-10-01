@@ -1,0 +1,131 @@
+<div class="min-h-screen bg-gradient-to-br from-orange-50 to-rose-100 p-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <header class="mb-12">
+      <h1 class="text-5xl font-bold text-gray-900 mb-2">🎵 Music Tracker</h1>
+      <p class="text-xl text-gray-600">Your personal music listening insights</p>
+    </header>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-orange-600"></div>
+      <p class="mt-4 text-gray-600">Loading...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+      <h3 class="text-lg font-semibold text-red-800 mb-2">❌ Connection Error</h3>
+      <p class="text-red-600">{{ error }}</p>
+      <button 
+        (click)="checkBackendHealth()" 
+        class="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+        Retry Connection
+      </button>
+    </div>
+
+    <!-- Success State -->
+    <div *ngIf="!loading && !error" class="space-y-8">
+      <!-- Welcome Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 border border-orange-200">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">✅ App is Running!</h2>
+        <p class="text-gray-600 mb-6">
+          Frontend and backend are successfully connected. The app is ready to track your music listening habits.
+        </p>
+        
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div class="bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl p-6">
+            <div class="text-orange-600 text-sm font-semibold mb-1">Frontend</div>
+            <div class="text-2xl font-bold text-gray-900">Angular 18</div>
+            <div class="text-sm text-gray-600 mt-2">✓ Tailwind CSS v4</div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-rose-100 to-rose-200 rounded-xl p-6">
+            <div class="text-rose-600 text-sm font-semibold mb-1">Backend</div>
+            <div class="text-2xl font-bold text-gray-900">.NET 8 API</div>
+            <div class="text-sm text-gray-600 mt-2">✓ EF Core + SQL Server</div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl p-6">
+            <div class="text-amber-600 text-sm font-semibold mb-1">Database</div>
+            <div class="text-2xl font-bold text-gray-900">SQL Server</div>
+            <div class="text-sm text-gray-600 mt-2">✓ Migrations applied</div>
+          </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+          <h3 class="text-lg font-semibold text-blue-900 mb-3">🚀 Next Steps</h3>
+          <ul class="space-y-2 text-blue-800">
+            <li class="flex items-start">
+              <span class="mr-2">1.</span>
+              <span>Set up Google OAuth credentials in <code class="bg-blue-100 px-2 py-1 rounded">appsettings.json</code></span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2">2.</span>
+              <span>Configure Spotify API credentials</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2">3.</span>
+              <span>Implement authentication flow</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2">4.</span>
+              <span>Connect your Spotify account and start tracking!</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- API Endpoints Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 border border-rose-200">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">📡 Available API Endpoints</h2>
+        <div class="space-y-3">
+          <div class="bg-gray-50 rounded-lg p-4">
+            <code class="text-green-600 font-mono">GET /health</code>
+            <span class="text-gray-600 ml-4">- Health check endpoint</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <code class="text-green-600 font-mono">GET /api/users</code>
+            <span class="text-gray-600 ml-4">- List all users</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <code class="text-green-600 font-mono">GET /api/stats/top-artists</code>
+            <span class="text-gray-600 ml-4">- Get top artists by play count</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <code class="text-green-600 font-mono">GET /api/stats/top-tracks</code>
+            <span class="text-gray-600 ml-4">- Get top tracks by play count</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <code class="text-green-600 font-mono">GET /api/stats/listening-time</code>
+            <span class="text-gray-600 ml-4">- Get total listening time stats</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documentation Links -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 border border-amber-200">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">📚 Documentation</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="/swagger" target="_blank" class="flex items-center p-4 bg-gradient-to-r from-orange-100 to-orange-200 rounded-lg hover:shadow-md transition-shadow">
+            <span class="text-2xl mr-3">📖</span>
+            <div>
+              <div class="font-semibold text-gray-900">Swagger API Docs</div>
+              <div class="text-sm text-gray-600">Interactive API documentation</div>
+            </div>
+          </a>
+          <a href="https://github.com" target="_blank" class="flex items-center p-4 bg-gradient-to-r from-rose-100 to-rose-200 rounded-lg hover:shadow-md transition-shadow">
+            <span class="text-2xl mr-3">💻</span>
+            <div>
+              <div class="font-semibold text-gray-900">GitHub Repository</div>
+              <div class="text-sm text-gray-600">View source code</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
