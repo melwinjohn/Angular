@@ -108,11 +108,11 @@ A web application to track music listening habits via Spotify integration and di
 - [ ] Create EF Core migrations
 
 ### API Integration
-- [ ] Create Spotify API service wrapper
-- [ ] Implement token refresh logic
-- [ ] Create endpoint to connect Spotify account
-- [ ] Create endpoint to disconnect Spotify account
-- [ ] Test API connectivity and error handling
+- [x] Create Spotify API service wrapper
+- [x] Implement token refresh logic
+- [x] Create endpoint to connect Spotify account
+- [x] Create endpoint to disconnect Spotify account
+- [ ] Test API connectivity and error handling (needs credentials)
 
 ---
 
