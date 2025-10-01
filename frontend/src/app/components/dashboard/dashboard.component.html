@@ -1,9 +1,9 @@
-<div class="min-h-screen bg-gradient-to-br from-orange-50 to-rose-100 p-8">
+<div class="min-h-screen bg-gradient-to-br from-orange-50 to-rose-100 py-8 px-4 sm:px-6 lg:px-8">
   <div class="max-w-7xl mx-auto">
     <!-- Header -->
-    <header class="mb-12">
-      <h1 class="text-5xl font-bold text-gray-900 mb-2">🎵 Music Tracker</h1>
-      <p class="text-xl text-gray-600">Your personal music listening insights</p>
+    <header class="mb-8 text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-2">Welcome to Music Tracker</h1>
+      <p class="text-lg sm:text-xl text-gray-600">Your personal music listening insights</p>
     </header>
 
     <!-- Loading State -->
@@ -24,105 +24,125 @@
     </div>
 
     <!-- Success State -->
-    <div *ngIf="!loading && !error" class="space-y-8">
+    <div *ngIf="!loading && !error" class="space-y-6">
       <!-- Welcome Card -->
-      <div class="bg-white rounded-2xl shadow-lg p-8 border border-orange-200">
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">✅ App is Running!</h2>
-        <p class="text-gray-600 mb-6">
-          Frontend and backend are successfully connected. The app is ready to track your music listening habits.
-        </p>
+      <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border-2 border-orange-200">
+        <div class="text-center mb-6">
+          <div class="text-6xl mb-4">✅</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">App is Running!</h2>
+          <p class="text-gray-600">
+            Frontend and backend are successfully connected. The app is ready to track your music listening habits.
+          </p>
+        </div>
         
         <!-- Quick Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div class="bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl p-6">
-            <div class="text-orange-600 text-sm font-semibold mb-1">Frontend</div>
-            <div class="text-2xl font-bold text-gray-900">Angular 18</div>
-            <div class="text-sm text-gray-600 mt-2">✓ Tailwind CSS v4</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl p-6 text-center transform hover:scale-105 transition-transform">
+            <div class="text-4xl mb-2">⚡</div>
+            <div class="text-orange-700 text-xs font-semibold mb-1 uppercase tracking-wide">Frontend</div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">Angular 18</div>
+            <div class="text-sm text-gray-700">✓ Tailwind CSS v4</div>
           </div>
           
-          <div class="bg-gradient-to-br from-rose-100 to-rose-200 rounded-xl p-6">
-            <div class="text-rose-600 text-sm font-semibold mb-1">Backend</div>
-            <div class="text-2xl font-bold text-gray-900">.NET 8 API</div>
-            <div class="text-sm text-gray-600 mt-2">✓ EF Core + SQL Server</div>
+          <div class="bg-gradient-to-br from-rose-100 to-rose-200 rounded-xl p-6 text-center transform hover:scale-105 transition-transform">
+            <div class="text-4xl mb-2">🚀</div>
+            <div class="text-rose-700 text-xs font-semibold mb-1 uppercase tracking-wide">Backend</div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">.NET 8 API</div>
+            <div class="text-sm text-gray-700">✓ EF Core + SQL</div>
           </div>
           
-          <div class="bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl p-6">
-            <div class="text-amber-600 text-sm font-semibold mb-1">Database</div>
-            <div class="text-2xl font-bold text-gray-900">SQL Server</div>
-            <div class="text-sm text-gray-600 mt-2">✓ Migrations applied</div>
+          <div class="bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl p-6 text-center transform hover:scale-105 transition-transform">
+            <div class="text-4xl mb-2">💾</div>
+            <div class="text-amber-700 text-xs font-semibold mb-1 uppercase tracking-wide">Database</div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">SQL Server</div>
+            <div class="text-sm text-gray-700">✓ Ready to use</div>
           </div>
         </div>
 
         <!-- Next Steps -->
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-3">🚀 Next Steps</h3>
-          <ul class="space-y-2 text-blue-800">
-            <li class="flex items-start">
-              <span class="mr-2">1.</span>
-              <span>Set up Google OAuth credentials in <code class="bg-blue-100 px-2 py-1 rounded">appsettings.json</code></span>
+        <div class="mt-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+            <span class="text-2xl">🚀</span>
+            Next Steps
+          </h3>
+          <ul class="space-y-2 text-blue-900">
+            <li class="flex items-start gap-2">
+              <span class="font-bold">1.</span>
+              <span>Click <strong>"Spotify"</strong> in the menu to connect your account</span>
             </li>
-            <li class="flex items-start">
-              <span class="mr-2">2.</span>
-              <span>Configure Spotify API credentials</span>
+            <li class="flex items-start gap-2">
+              <span class="font-bold">2.</span>
+              <span>Configure OAuth credentials to enable login</span>
             </li>
-            <li class="flex items-start">
-              <span class="mr-2">3.</span>
-              <span>Implement authentication flow</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-2">4.</span>
-              <span>Connect your Spotify account and start tracking!</span>
+            <li class="flex items-start gap-2">
+              <span class="font-bold">3.</span>
+              <span>Start tracking your music and view stats!</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- API Endpoints Card -->
-      <div class="bg-white rounded-2xl shadow-lg p-8 border border-rose-200">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">📡 Available API Endpoints</h2>
-        <div class="space-y-3">
-          <div class="bg-gray-50 rounded-lg p-4">
-            <code class="text-green-600 font-mono">GET /health</code>
-            <span class="text-gray-600 ml-4">- Health check endpoint</span>
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a routerLink="/spotify" class="block bg-white rounded-xl shadow-lg p-6 border-2 border-green-200 hover:border-green-400 transition-all hover:shadow-xl group">
+          <div class="flex items-center gap-4">
+            <div class="text-5xl group-hover:scale-110 transition-transform">🎵</div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-1">Connect Spotify</h3>
+              <p class="text-gray-600 text-sm">Link your account to start tracking</p>
+            </div>
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
           </div>
-          <div class="bg-gray-50 rounded-lg p-4">
-            <code class="text-green-600 font-mono">GET /api/users</code>
-            <span class="text-gray-600 ml-4">- List all users</span>
+        </a>
+
+        <a routerLink="/login" class="block bg-white rounded-xl shadow-lg p-6 border-2 border-orange-200 hover:border-orange-400 transition-all hover:shadow-xl group">
+          <div class="flex items-center gap-4">
+            <div class="text-5xl group-hover:scale-110 transition-transform">👤</div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-1">Sign In</h3>
+              <p class="text-gray-600 text-sm">Login with your Google account</p>
+            </div>
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
           </div>
-          <div class="bg-gray-50 rounded-lg p-4">
-            <code class="text-green-600 font-mono">GET /api/stats/top-artists</code>
-            <span class="text-gray-600 ml-4">- Get top artists by play count</span>
-          </div>
-          <div class="bg-gray-50 rounded-lg p-4">
-            <code class="text-green-600 font-mono">GET /api/stats/top-tracks</code>
-            <span class="text-gray-600 ml-4">- Get top tracks by play count</span>
-          </div>
-          <div class="bg-gray-50 rounded-lg p-4">
-            <code class="text-green-600 font-mono">GET /api/stats/listening-time</code>
-            <span class="text-gray-600 ml-4">- Get total listening time stats</span>
-          </div>
-        </div>
+        </a>
       </div>
 
-      <!-- Documentation Links -->
-      <div class="bg-white rounded-2xl shadow-lg p-8 border border-amber-200">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">📚 Documentation</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <a href="/swagger" target="_blank" class="flex items-center p-4 bg-gradient-to-r from-orange-100 to-orange-200 rounded-lg hover:shadow-md transition-shadow">
-            <span class="text-2xl mr-3">📖</span>
-            <div>
-              <div class="font-semibold text-gray-900">Swagger API Docs</div>
-              <div class="text-sm text-gray-600">Interactive API documentation</div>
-            </div>
-          </a>
-          <a href="https://github.com" target="_blank" class="flex items-center p-4 bg-gradient-to-r from-rose-100 to-rose-200 rounded-lg hover:shadow-md transition-shadow">
-            <span class="text-2xl mr-3">💻</span>
-            <div>
-              <div class="font-semibold text-gray-900">GitHub Repository</div>
-              <div class="text-sm text-gray-600">View source code</div>
-            </div>
-          </a>
+      <!-- API Endpoints Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border-2 border-rose-200">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <span class="text-2xl">📡</span>
+          Available API Endpoints
+        </h2>
+        <div class="space-y-2">
+          <div class="bg-gray-50 rounded-lg p-3 sm:p-4 hover:bg-gray-100 transition-colors">
+            <code class="text-green-600 font-mono text-sm">GET /health</code>
+            <span class="text-gray-600 ml-2 sm:ml-4 text-sm">- Health check</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-3 sm:p-4 hover:bg-gray-100 transition-colors">
+            <code class="text-green-600 font-mono text-sm">GET /api/users</code>
+            <span class="text-gray-600 ml-2 sm:ml-4 text-sm">- List all users</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-3 sm:p-4 hover:bg-gray-100 transition-colors">
+            <code class="text-green-600 font-mono text-sm">GET /api/stats/top-artists</code>
+            <span class="text-gray-600 ml-2 sm:ml-4 text-sm">- Top artists</span>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-3 sm:p-4 hover:bg-gray-100 transition-colors">
+            <code class="text-green-600 font-mono text-sm">GET /api/stats/top-tracks</code>
+            <span class="text-gray-600 ml-2 sm:ml-4 text-sm">- Top tracks</span>
+          </div>
         </div>
+
+        <a href="http://localhost:5267/swagger" target="_blank" 
+           class="mt-4 inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold">
+          <span>View Full API Docs</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
