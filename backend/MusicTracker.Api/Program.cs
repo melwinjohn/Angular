@@ -21,6 +21,7 @@ builder.Services.AddDbContext<MusicTrackerDbContext>(options =>
 // Repositories & Services
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddHttpClient<ISpotifyService, SpotifyService>();
 
 // JWT Authentication
 var jwtSecret = builder.Configuration["Jwt:Secret"] ?? throw new InvalidOperationException("JWT Secret not configured");
