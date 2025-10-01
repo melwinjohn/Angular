@@ -1,0 +1,10 @@
+/* Login specific styles */
+button:active {
+  transform: scale(0.98);
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+}
+

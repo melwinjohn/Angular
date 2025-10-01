@@ -1,0 +1,87 @@
+<nav class="bg-white shadow-md border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- Logo & Brand -->
+      <div class="flex items-center">
+        <a routerLink="/" class="flex items-center gap-2 text-xl font-bold text-gray-900 hover:text-orange-600 transition-colors">
+          <span class="text-2xl">🎵</span>
+          <span>Music Tracker</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex md:items-center md:gap-6">
+        <a routerLink="/" routerLinkActive="text-orange-600 font-semibold" [routerLinkActiveOptions]="{exact: true}" 
+           class="text-gray-700 hover:text-orange-600 transition-colors px-3 py-2 rounded-md text-sm font-medium">
+          Dashboard
+        </a>
+        <a routerLink="/spotify" routerLinkActive="text-orange-600 font-semibold" 
+           class="text-gray-700 hover:text-orange-600 transition-colors px-3 py-2 rounded-md text-sm font-medium">
+          Spotify
+        </a>
+        
+        <!-- Auth Section -->
+        <div *ngIf="!authService.isAuthenticated" class="flex items-center gap-3">
+          <a routerLink="/login" 
+             class="bg-gradient-to-r from-orange-500 to-rose-500 text-white px-4 py-2 rounded-lg font-semibold hover:from-orange-600 hover:to-rose-600 transition-all shadow-md">
+            Sign In
+          </a>
+        </div>
+
+        <div *ngIf="authService.isAuthenticated && authService.currentUser" class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <img *ngIf="authService.currentUser.profilePictureUrl" 
+                 [src]="authService.currentUser.profilePictureUrl" 
+                 alt="Profile"
+                 class="w-8 h-8 rounded-full border-2 border-orange-300">
+            <span class="text-sm font-medium text-gray-700">{{ authService.currentUser.displayName }}</span>
+          </div>
+          <button (click)="logout()" 
+                  class="text-gray-600 hover:text-red-600 transition-colors px-3 py-2 rounded-md text-sm font-medium">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="flex items-center md:hidden">
+        <button (click)="toggleMobileMenu()" 
+                class="text-gray-700 hover:text-orange-600 p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path *ngIf="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path *ngIf="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div *ngIf="mobileMenuOpen" class="md:hidden border-t border-gray-200">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <a routerLink="/" (click)="toggleMobileMenu()" 
+         class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50">
+        Dashboard
+      </a>
+      <a routerLink="/spotify" (click)="toggleMobileMenu()" 
+         class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50">
+        Spotify
+      </a>
+      
+      <div *ngIf="!authService.isAuthenticated" class="pt-4">
+        <a routerLink="/login" (click)="toggleMobileMenu()" 
+           class="block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-orange-500 to-rose-500 text-white text-center">
+          Sign In
+        </a>
+      </div>
+
+      <div *ngIf="authService.isAuthenticated" class="pt-4">
+        <button (click)="logout(); toggleMobileMenu()" 
+                class="block w-full px-3 py-2 rounded-md text-base font-medium text-red-600 hover:bg-red-50 text-left">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+

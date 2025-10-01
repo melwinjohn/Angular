@@ -1,0 +1,5 @@
+/* Navigation specific styles */
+a.router-link-active {
+  color: #f97316;
+}
+
