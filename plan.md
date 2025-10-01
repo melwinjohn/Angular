@@ -70,10 +70,10 @@ A web application to track music listening habits via Spotify integration and di
 - [ ] Store OAuth tokens securely
 
 ### Backend Auth
-- [ ] Create auth endpoints (login, callback, refresh)
-- [ ] Implement JWT token generation
-- [ ] Set up token validation middleware
-- [ ] Configure secure cookie/session management
+- [x] Create auth endpoints (login, callback, refresh)
+- [x] Implement JWT token generation
+- [x] Set up token validation middleware
+- [x] Configure secure cookie/session management
 
 ### Database Schema
 - [x] Design User table (handle OAuth, no password field)
@@ -145,10 +145,10 @@ A web application to track music listening habits via Spotify integration and di
 ## 📈 Phase 5: Stats & Analytics
 
 ### Stats Calculation Logic
-- [ ] Design stats calculation algorithms
-- [ ] Implement top artists calculation (by play count)
-- [ ] Implement top songs calculation (by play count)
-- [ ] Calculate listening time totals
+- [x] Design stats calculation algorithms
+- [x] Implement top artists calculation (by play count)
+- [x] Implement top songs calculation (by play count)
+- [x] Calculate listening time totals
 - [ ] Implement time-period filtering (weekly, monthly, all-time)
 
 ### Database Optimization
