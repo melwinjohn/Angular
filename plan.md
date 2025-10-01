@@ -5,28 +5,30 @@ A web application to track music listening habits via Spotify integration and di
 
 ---
 
-## 📋 Open Questions (Need User Input)
+## 📋 Decisions Made
 
-- [ ] **Spotify Data Scope**: What specific data should we track?
-  - Play count, duration, timestamps, skip rate?
-  - Album art, genres, audio features (tempo, energy, etc.)?
+- [x] **Spotify Data Scope**: Basic tracking
+  - Track name, artist, album, play timestamp
   
-- [ ] **Listening History Depth**: How far back should we fetch listening history?
-  - Last 30 days? 6 months? All available history?
+- [x] **Listening History Depth**: Last 50 tracks on connect
+  - Fetch last 50 tracks from Spotify API (maximum available)
+  - Then track ongoing plays
   
-- [ ] **Stats Computation**: Real-time calculation or periodic batch processing?
-  - Real-time queries vs pre-computed stats tables?
+- [x] **Stats Computation**: Real-time calculation
+  - Calculate stats on every request
+  - Can optimize with caching later if needed
   
-- [ ] **Stats Time Periods**: What time frames should we support?
-  - Weekly, monthly, yearly, all-time?
-  - Custom date ranges?
+- [x] **Stats Time Periods**: All-time only
+  - Show all-time stats for simplicity
+  - Can add time ranges later
   
 - [x] **Backend Hosting**: Deploy .NET backend to Azure App Service
   - Frontend on Vercel, Backend on Azure App Service
   - SQL Server on Azure SQL Database
   
-- [ ] **Data Refresh Frequency**: How often should we fetch new Spotify listening data?
-  - Real-time webhooks, hourly polling, daily batch?
+- [x] **Data Refresh Frequency**: Manual sync only
+  - User clicks "Sync Now" button to refresh
+  - Simple and gives user control
 
 ---
 
