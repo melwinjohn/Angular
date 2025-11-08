@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using MusicTracker.Core.Entities;
 using MusicTracker.Core.Interfaces;
 
@@ -6,6 +7,7 @@ namespace MusicTracker.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class UsersController : ControllerBase
 {
     private readonly IRepository<User> _userRepository;

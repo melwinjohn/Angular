@@ -46,6 +46,17 @@ export class AuthService {
       );
   }
 
+  // New: Login with Google ID token (GIS)
+  googleLoginWithIdToken(idToken: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/google`, { idToken })
+      .pipe(
+        tap(response => {
+          this.setToken(response.token);
+          this.currentUserSubject.next(response.user);
+        })
+      );
+  }
+
   validateToken(token: string): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/auth/validate`, { token });
   }

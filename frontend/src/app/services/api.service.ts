@@ -32,22 +32,20 @@ export class ApiService {
   }
 
   // Stats
-  getTopArtists(userId: string, limit: number = 10): Observable<TopArtist[]> {
+  getTopArtists(limit: number = 10): Observable<TopArtist[]> {
     return this.http.get<TopArtist[]>(`${this.apiUrl}/stats/top-artists`, {
-      params: { userId, limit: limit.toString() }
+      params: { limit: limit.toString() }
     });
   }
 
-  getTopTracks(userId: string, limit: number = 10): Observable<TopTrack[]> {
+  getTopTracks(limit: number = 10): Observable<TopTrack[]> {
     return this.http.get<TopTrack[]>(`${this.apiUrl}/stats/top-tracks`, {
-      params: { userId, limit: limit.toString() }
+      params: { limit: limit.toString() }
     });
   }
 
-  getListeningTime(userId: string): Observable<ListeningTimeStats> {
-    return this.http.get<ListeningTimeStats>(`${this.apiUrl}/stats/listening-time`, {
-      params: { userId }
-    });
+  getListeningTime(): Observable<ListeningTimeStats> {
+    return this.http.get<ListeningTimeStats>(`${this.apiUrl}/stats/listening-time`);
   }
 }
 

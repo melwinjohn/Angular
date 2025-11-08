@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using MusicTracker.Infrastructure.Data;
 
@@ -6,6 +7,7 @@ namespace MusicTracker.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class StatsController : ControllerBase
 {
     private readonly MusicTrackerDbContext _context;
@@ -18,8 +20,13 @@ public class StatsController : ControllerBase
     }
 
     [HttpGet("top-artists")]
-    public async Task<ActionResult> GetTopArtists([FromQuery] Guid userId, [FromQuery] int limit = 10)
+    public async Task<ActionResult> GetTopArtists([FromQuery] int limit = 10)
     {
+        var sub = User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value;
+        if (sub == null || !Guid.TryParse(sub, out var userId))
+        {
+            return Unauthorized(new { message = "Invalid token" });
+        }
         var topArtists = await _context.ListeningHistory
             .Where(lh => lh.UserId == userId)
             .GroupBy(lh => lh.Track.Artists.FirstOrDefault())
@@ -37,8 +44,13 @@ public class StatsController : ControllerBase
     }
 
     [HttpGet("top-tracks")]
-    public async Task<ActionResult> GetTopTracks([FromQuery] Guid userId, [FromQuery] int limit = 10)
+    public async Task<ActionResult> GetTopTracks([FromQuery] int limit = 10)
     {
+        var sub = User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value;
+        if (sub == null || !Guid.TryParse(sub, out var userId))
+        {
+            return Unauthorized(new { message = "Invalid token" });
+        }
         var topTracks = await _context.ListeningHistory
             .Where(lh => lh.UserId == userId)
             .GroupBy(lh => lh.Track)
@@ -56,8 +68,13 @@ public class StatsController : ControllerBase
     }
 
     [HttpGet("listening-time")]
-    public async Task<ActionResult> GetListeningTime([FromQuery] Guid userId)
+    public async Task<ActionResult> GetListeningTime()
     {
+        var sub = User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value;
+        if (sub == null || !Guid.TryParse(sub, out var userId))
+        {
+            return Unauthorized(new { message = "Invalid token" });
+        }
         var totalTime = await _context.ListeningHistory
             .Where(lh => lh.UserId == userId)
             .SumAsync(lh => lh.PlayDurationMs);

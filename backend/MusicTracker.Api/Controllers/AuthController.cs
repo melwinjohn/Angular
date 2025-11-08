@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using MusicTracker.Core.Entities;
 using MusicTracker.Core.Interfaces;
+using Google.Apis.Auth;
 
 namespace MusicTracker.Api.Controllers;
 
@@ -11,51 +13,68 @@ public class AuthController : ControllerBase
     private readonly IRepository<User> _userRepository;
     private readonly ITokenService _tokenService;
     private readonly ILogger<AuthController> _logger;
+    private readonly IConfiguration _configuration;
 
     public AuthController(
         IRepository<User> userRepository,
         ITokenService tokenService,
-        ILogger<AuthController> logger)
+        ILogger<AuthController> logger,
+        IConfiguration configuration)
     {
         _userRepository = userRepository;
         _tokenService = tokenService;
         _logger = logger;
+        _configuration = configuration;
     }
 
     [HttpPost("google")]
-    public async Task<ActionResult> GoogleAuth([FromBody] GoogleAuthRequest request)
+    [AllowAnonymous]
+    public async Task<ActionResult> GoogleAuth([FromBody] IdTokenRequest request)
     {
-        // TODO: Verify Google token with Google API
-        // For now, this is a placeholder that creates/gets user and returns JWT
-        
-        _logger.LogInformation("Google auth request for email: {Email}", request.Email);
+        if (string.IsNullOrWhiteSpace(request.IdToken))
+        {
+            return BadRequest(new { message = "Missing idToken" });
+        }
 
-        // Check if user exists
-        var existingUser = await _userRepository.FirstOrDefaultAsync(u => u.GoogleId == request.GoogleId);
-        
+        // Validate Google ID token
+        GoogleJsonWebSignature.Payload payload;
+        try
+        {
+            var audience = _configuration["Google:ClientId"];
+            var settings = new GoogleJsonWebSignature.ValidationSettings
+            {
+                Audience = new List<string> { audience ?? string.Empty }
+            };
+            payload = await GoogleJsonWebSignature.ValidateAsync(request.IdToken, settings);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Invalid Google ID token");
+            return Unauthorized(new { message = "Invalid Google token" });
+        }
+
+        _logger.LogInformation("Google auth request for email: {Email}", payload.Email);
+
+        // Find existing user by Google subject
+        var existingUser = await _userRepository.FirstOrDefaultAsync(u => u.GoogleId == payload.Subject);
         if (existingUser != null)
         {
-            // Update last login
             existingUser.UpdatedAt = DateTime.UtcNow;
             _userRepository.Update(existingUser);
             await _userRepository.SaveChangesAsync();
 
             var token = _tokenService.GenerateToken(existingUser);
-            return Ok(new AuthResponse
-            {
-                Token = token,
-                User = existingUser
-            });
+            return Ok(new AuthResponse { Token = token, User = existingUser });
         }
 
-        // Create new user
+        // Create new user from payload
         var newUser = new User
         {
             Id = Guid.NewGuid(),
-            GoogleId = request.GoogleId,
-            Email = request.Email,
-            DisplayName = request.DisplayName,
-            ProfilePictureUrl = request.ProfilePictureUrl,
+            GoogleId = payload.Subject,
+            Email = payload.Email ?? string.Empty,
+            DisplayName = payload.Name ?? payload.Email ?? payload.Subject,
+            ProfilePictureUrl = payload.Picture,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
@@ -64,14 +83,11 @@ public class AuthController : ControllerBase
         await _userRepository.SaveChangesAsync();
 
         var newUserToken = _tokenService.GenerateToken(newUser);
-        return Ok(new AuthResponse
-        {
-            Token = newUserToken,
-            User = newUser
-        });
+        return Ok(new AuthResponse { Token = newUserToken, User = newUser });
     }
 
     [HttpPost("validate")]
+    [AllowAnonymous]
     public async Task<ActionResult> ValidateToken([FromBody] TokenValidationRequest request)
     {
         var userId = _tokenService.ValidateToken(request.Token);
@@ -91,12 +107,7 @@ public class AuthController : ControllerBase
     }
 }
 
-public record GoogleAuthRequest(
-    string GoogleId,
-    string Email,
-    string DisplayName,
-    string? ProfilePictureUrl
-);
+public record IdTokenRequest(string IdToken);
 
 public record AuthResponse
 {

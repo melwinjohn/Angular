@@ -16,9 +16,6 @@ export class DashboardComponent implements OnInit {
   listeningStats: ListeningTimeStats | null = null;
   loading = false;
   error: string | null = null;
-  
-  // Mock user ID - in real app, this would come from auth service
-  userId = '00000000-0000-0000-0000-000000000000';
 
   constructor(private apiService: ApiService) {}
 
@@ -42,23 +39,21 @@ export class DashboardComponent implements OnInit {
   }
 
   loadStats() {
-    if (!this.userId) return;
-    
     this.loading = true;
     this.error = null;
 
     // Load all stats
-    this.apiService.getTopArtists(this.userId).subscribe({
+    this.apiService.getTopArtists().subscribe({
       next: (artists) => this.topArtists = artists,
       error: (err) => console.error('Error loading artists:', err)
     });
 
-    this.apiService.getTopTracks(this.userId).subscribe({
+    this.apiService.getTopTracks().subscribe({
       next: (tracks) => this.topTracks = tracks,
       error: (err) => console.error('Error loading tracks:', err)
     });
 
-    this.apiService.getListeningTime(this.userId).subscribe({
+    this.apiService.getListeningTime().subscribe({
       next: (stats) => {
         this.listeningStats = stats;
         this.loading = false;
